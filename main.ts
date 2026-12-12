@@ -24,12 +24,18 @@ function clearContents(dir: string): void {
   }
 }
 
+// Modes for everything handed in — but never the output directory
+// itself: the grader owns it (root, 0777) and chmod on it is EPERM
+// for the program's user, which fails the whole run.
 function normaliseModes(dir: string): void {
-  chmodSync(dir, 0o755);
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name);
-    if (entry.isDirectory()) normaliseModes(path);
-    else chmodSync(path, 0o644);
+    if (entry.isDirectory()) {
+      chmodSync(path, 0o755);
+      normaliseModes(path);
+    } else {
+      chmodSync(path, 0o644);
+    }
   }
 }
 
