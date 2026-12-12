@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Gloaming Hedge — a lantern maze</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="masthead">
+    <div id="logo" aria-label="The Gloaming Hedge logo">
+      <span class="logo-lantern"></span>
+      <span class="logo-words">THE GLOAMING <em>HEDGE</em></span>
+      <span class="logo-sub">a lantern maze in five gardens</span>
+    </div>
+    <div id="masthead-note">Gather every firefly, then reach the golden gate.<br>Your map only fills where your lantern has been.</div>
+  </header>
+  <section id="playfield">
+    <canvas id="game-canvas" width="1280" height="720"></canvas>
+    <div id="touch-pad" aria-hidden="true">
+      <button data-dir="up" type="button">▲</button>
+      <button data-dir="left" type="button">◀</button>
+      <button data-dir="down" type="button">▼</button>
+      <button data-dir="right" type="button">▶</button>
+    </div>
+  </section>
+  <footer id="controls-bar">
+    <span><b>WASD / arrows</b> walk</span>
+    <span><b>Shift</b> hurry</span>
+    <span><b>Mouse click</b> walk there</span>
+    <span><b>Space</b> chalk mark</span>
+    <span><b>F</b> lantern flare</span>
+    <span><b>H</b> hint spark</span>
+    <span><b>R</b> restart garden</span>
+    <span><b>M</b> sound</span>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
